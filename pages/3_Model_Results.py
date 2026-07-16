@@ -34,9 +34,9 @@ fig.add_trace(go.Scatter(
     line=dict(color="#898781", width=1.5, dash="dot"),
 ))
 fig.update_layout(
+    template="plotly_white",
     height=430, margin=dict(t=30, l=10, r=10, b=10),
     yaxis_title="tonnes", legend=dict(orientation="h", yanchor="bottom", y=1.02),
-    plot_bgcolor="#fcfcfb", paper_bgcolor="#fcfcfb",
 )
 st.plotly_chart(fig, use_container_width=True)
 st.caption(
@@ -77,13 +77,17 @@ curve = au.threshold_sensitivity_curve()
 fig2 = go.Figure()
 fig2.add_trace(go.Scatter(x=curve["threshold"], y=curve["matched_days"], name="Model shortfall-days", line=dict(color="#e34948", width=2)))
 fig2.add_hline(y=result["real_days"], line_dash="dash", line_color="#2a78d6", annotation_text="Real (472)")
-fig2.add_vline(x=0.25, line_dash="dot", line_color="#898781", annotation_text="0.25 (shipped)")
-fig2.add_vline(x=0.245, line_dash="dot", line_color="#c3c2b7", annotation_text="0.245 (Youden)")
-fig2.add_vline(x=threshold, line_color="#0b0b0b", annotation_text="current")
+# 0.25 and 0.245 sit only 0.005 apart on the x-axis - their annotations would
+# collide if placed at the same height, so they're staggered vertically.
+fig2.add_vline(x=0.25, line_dash="dot", line_color="#898781", annotation_text="0.25 (shipped)",
+                annotation_position="top", annotation_yshift=16)
+fig2.add_vline(x=0.245, line_dash="dot", line_color="#c3c2b7", annotation_text="0.245 (Youden)",
+                annotation_position="top", annotation_yshift=-4)
+fig2.add_vline(x=threshold, line_color="#0b0b0b", annotation_text="current", annotation_position="bottom")
 fig2.update_layout(
-    height=350, margin=dict(t=20, l=10, r=10, b=10),
+    template="plotly_white",
+    height=380, margin=dict(t=55, l=10, r=10, b=10),
     xaxis_title="threshold (× safety floor)", yaxis_title="shortfall plant-days (of 5,916)",
-    plot_bgcolor="#fcfcfb", paper_bgcolor="#fcfcfb",
 )
 st.plotly_chart(fig2, use_container_width=True)
 st.caption(

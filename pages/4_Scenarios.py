@@ -47,9 +47,9 @@ fig = go.Figure()
 fig.add_trace(go.Scatter(x=curve["cut_pct"], y=curve["shortfall_days"], mode="lines+markers",
                           line=dict(color="#e34948", width=2.5), marker=dict(size=9)))
 fig.update_layout(
+    template="plotly_white",
     height=380, margin=dict(t=20, l=10, r=10, b=10),
     xaxis_title="capacity cut (%)", yaxis_title="total shortfall plant-days (of 5,916)",
-    plot_bgcolor="#fcfcfb", paper_bgcolor="#fcfcfb",
 )
 st.plotly_chart(fig, use_container_width=True)
 if bp:

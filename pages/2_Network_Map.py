@@ -1,7 +1,7 @@
 """Network Map - plants, mines, and Phase 3's chosen single-day routes."""
 
 import pandas as pd
-import pydeck as pdk
+import plotly.graph_objects as go
 import streamlit as st
 
 import app_utils as au
@@ -36,8 +36,13 @@ col_a, col_b = st.columns(2)
 with col_a:
     states = sorted(shipments_plot["state"].dropna().unique())
     selected_states = st.multiselect("Filter by state", states, default=[])
+
+# Plant dropdown is scoped to the selected state(s), so a state+plant
+# combination that returns zero rows (e.g. Jharkhand + a Gujarat plant)
+# isn't reachable in the first place.
+plant_pool = shipments_plot[shipments_plot["state"].isin(selected_states)] if selected_states else shipments_plot
 with col_b:
-    plants = sorted(shipments_plot["plant_name"].unique())
+    plants = sorted(plant_pool["plant_name"].unique())
     selected_plants = st.multiselect("Filter by plant", plants, default=[])
 
 filtered = shipments_plot
@@ -51,50 +56,48 @@ st.caption(f"Showing {len(filtered)} of {len(shipments_plot)} mapped shipments."
 if len(filtered) == 0:
     st.warning("No shipments match the current filter.")
 else:
-    plant_points = filtered.drop_duplicates("plant_id")[["plant_name", "plant_lat", "plant_lon"]].rename(
-        columns={"plant_lat": "lat", "plant_lon": "lon"}
-    )
-    mine_points = filtered.drop_duplicates("mine_name")[["mine_name", "mine_lat", "mine_lon"]].rename(
-        columns={"mine_lat": "lat", "mine_lon": "lon"}
-    )
+    plant_points = filtered.drop_duplicates("plant_id")[["plant_name", "plant_lat", "plant_lon"]]
+    mine_points = filtered.drop_duplicates("mine_name")[["mine_name", "mine_lat", "mine_lon"]]
 
-    arc_layer = pdk.Layer(
-        "ArcLayer",
-        data=filtered,
-        get_source_position=["mine_lon", "mine_lat"],
-        get_target_position=["plant_lon", "plant_lat"],
-        get_source_color=[227, 73, 72, 140],
-        get_target_color=[42, 120, 214, 140],
-        get_width=1,
-        pickable=True,
-    )
-    plant_layer = pdk.Layer(
-        "ScatterplotLayer",
-        data=plant_points,
-        get_position=["lon", "lat"],
-        get_fill_color=[42, 120, 214, 200],
-        get_radius=12000,
-        pickable=True,
-    )
-    mine_layer = pdk.Layer(
-        "ScatterplotLayer",
-        data=mine_points,
-        get_position=["lon", "lat"],
-        get_fill_color=[227, 73, 72, 200],
-        get_radius=9000,
-        pickable=True,
-    )
+    # One trace holding every arc: interleave each shipment's (mine -> plant)
+    # pair with a None to break the line between segments - the standard
+    # way to draw many disconnected line segments in a single Scattergeo trace.
+    arc_lat, arc_lon = [], []
+    for _, row in filtered.iterrows():
+        arc_lat += [row["mine_lat"], row["plant_lat"], None]
+        arc_lon += [row["mine_lon"], row["plant_lon"], None]
 
-    view_state = pdk.ViewState(latitude=22.5, longitude=80.0, zoom=4.0, pitch=20)
-    st.pydeck_chart(
-        pdk.Deck(
-            layers=[arc_layer, plant_layer, mine_layer],
-            initial_view_state=view_state,
-            map_style=None,
-            tooltip={"text": "{plant_name}\n{mine_name}"},
-        )
+    fig = go.Figure()
+    fig.add_trace(go.Scattergeo(
+        lat=arc_lat, lon=arc_lon, mode="lines",
+        line=dict(width=0.6, color="rgba(160,60,60,0.35)"),
+        hoverinfo="skip", showlegend=False,
+    ))
+    fig.add_trace(go.Scattergeo(
+        lat=mine_points["mine_lat"], lon=mine_points["mine_lon"], mode="markers",
+        marker=dict(size=6, color="#e34948"), name="Mines", text=mine_points["mine_name"],
+        hovertemplate="%{text}<extra></extra>",
+    ))
+    fig.add_trace(go.Scattergeo(
+        lat=plant_points["plant_lat"], lon=plant_points["plant_lon"], mode="markers",
+        marker=dict(size=8, color="#2a78d6"), name="Plants", text=plant_points["plant_name"],
+        hovertemplate="%{text}<extra></extra>",
+    ))
+    fig.update_geos(
+        scope="asia",
+        lataxis_range=[6, 38], lonaxis_range=[68, 98],
+        showcountries=True, countrycolor="#999",
+        showland=True, landcolor="#f0efe9",
+        showocean=True, oceancolor="#dce8f0",
+        showsubunits=True, subunitcolor="#ccc",
     )
-    st.caption("🔵 Plants · 🔴 Mines · Arcs: mine → plant shipments (Phase 3 optimal routing)")
+    fig.update_layout(
+        template="plotly_white",
+        height=560, margin=dict(t=10, l=0, r=0, b=0),
+        legend=dict(orientation="h", yanchor="bottom", y=0.01, x=0.01),
+    )
+    st.plotly_chart(fig, use_container_width=True)
+    st.caption("🔵 Plants · 🔴 Mines · Lines: mine → plant shipments (Phase 3 optimal routing)")
 
 st.divider()
 st.subheader("Shipment detail")

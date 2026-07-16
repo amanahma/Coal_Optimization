@@ -7,7 +7,6 @@
 # App (streamlit_app.py, pages/*.py) - does NOT import pulp; the app never solves anything
 streamlit==1.50.0
 plotly==6.6.0
-pydeck==0.9.2
 
 # Pipeline (src/*.py) - needed to run src/run_all.py locally, not by the app itself
 pandas==2.3.3
