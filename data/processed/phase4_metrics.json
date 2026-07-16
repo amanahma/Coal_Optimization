@@ -1,0 +1,139 @@
+{
+  "method": "joint 58-day LP",
+  "solve_time_sec": 55.54885959625244,
+  "solver_status": "Optimal",
+  "n_nodes": 102,
+  "n_days": 58,
+  "real_critical_plant_days": 472,
+  "matched_threshold_ratio": 0.25,
+  "matched_threshold_sensitivity": 0.75,
+  "matched_threshold_specificity": 0.995775165319618,
+  "days_of_stock_alternative_test": {
+    "days_of_stock_threshold": 6.5,
+    "days_of_stock_sensitivity": 0.7542372881355932,
+    "days_of_stock_specificity": 0.9906318883174137,
+    "days_of_stock_youden_j": 0.7448691764530069,
+    "days_of_stock_better_than_ratio": "False",
+    "missed_days_days_of_stock_median": 12.315871622280751,
+    "missed_days_days_of_stock_min": 6.417243083431356,
+    "missed_days_days_of_stock_max": 18.4280801872988
+  },
+  "cea_published_pct_validation": {
+    "cea_pct_coverage": "138/138 plants, 58/58 dates",
+    "mean_abs_divergence_before_revision": 0.013140559912284385,
+    "mean_abs_divergence_after_revision": 0.11997643524183124,
+    "divergence_ratio_after_vs_before": 9.130237679573447,
+    "cea_pct_best_threshold": 0.25,
+    "cea_pct_sensitivity": 0.951271186440678,
+    "cea_pct_specificity": 0.9996326230712711,
+    "cea_official_definition": "critical = actual stock < 25% of normative stock",
+    "time_varying_floor_test_sensitivity": 0.754,
+    "conclusion": "threshold corroborated at 0.25; sensitivity-adjustment (/0.75) kept for simulated-side headline (negative result - our own recomputation can't reach CEA's true accuracy even with a time-varying floor)"
+  },
+  "sim_shortfall_plant_days_soft": 2058,
+  "sim_shortfall_plant_days_matched": 266,
+  "sim_shortfall_plant_days_matched_sensitivity_adjusted": 354.7,
+  "plant_day_change_soft": 1586,
+  "plant_day_change_matched_raw": -206,
+  "plant_day_change_matched_sensitivity_adjusted": -117.3,
+  "n_worse_plants_matched": 6,
+  "n_worse_plants_matched_excl_sea_supplied": 4,
+  "worse_plant_detail": [
+    {
+      "plant_id": "PP030",
+      "plant_name": "BELLARY TPS",
+      "mode_of_transport": "RAIL",
+      "is_sea_supplied": false,
+      "first_half_shortfall_days": 27,
+      "second_half_shortfall_days": 29,
+      "trajectory_shape": "PROGRESSIVE (never recovers)"
+    },
+    {
+      "plant_id": "PP086",
+      "plant_name": "TUTICORIN TPS",
+      "mode_of_transport": "RAIL-SEA",
+      "is_sea_supplied": true,
+      "first_half_shortfall_days": 17,
+      "second_half_shortfall_days": 29,
+      "trajectory_shape": "PROGRESSIVE (never recovers)"
+    },
+    {
+      "plant_id": "PP016",
+      "plant_name": "KUDGI STPP",
+      "mode_of_transport": "RAIL",
+      "is_sea_supplied": false,
+      "first_half_shortfall_days": 9,
+      "second_half_shortfall_days": 29,
+      "trajectory_shape": "PROGRESSIVE (never recovers)"
+    },
+    {
+      "plant_id": "PP092",
+      "plant_name": "NTPL TUTICORIN  TPP",
+      "mode_of_transport": "RAIL-SEA",
+      "is_sea_supplied": true,
+      "first_half_shortfall_days": 22,
+      "second_half_shortfall_days": 29,
+      "trajectory_shape": "PROGRESSIVE (never recovers)"
+    },
+    {
+      "plant_id": "PP141",
+      "plant_name": "PARAS TPS",
+      "mode_of_transport": "RAIL",
+      "is_sea_supplied": false,
+      "first_half_shortfall_days": 16,
+      "second_half_shortfall_days": 0,
+      "trajectory_shape": "TEMPORARY (recovers by end)"
+    },
+    {
+      "plant_id": "PP044",
+      "plant_name": "AMRAVATI TPS",
+      "mode_of_transport": "RAIL",
+      "is_sea_supplied": false,
+      "first_half_shortfall_days": 19,
+      "second_half_shortfall_days": 0,
+      "trajectory_shape": "TEMPORARY (recovers by end)"
+    }
+  ],
+  "contention_investigation": [
+    {
+      "plant_id": "PP030",
+      "nearest_km": 566.8,
+      "own_demand": 20599.999999999996,
+      "own_capacity": 400690.4630136986,
+      "group_n_plants": 60,
+      "group_n_mines": 287,
+      "group_need_probe": 20294748.852296367,
+      "group_capacity_probe": 18018028.465753425,
+      "genuine_regional_contention": "True"
+    },
+    {
+      "plant_id": "PP086",
+      "nearest_km": 456.2,
+      "own_demand": 10281.034482758621,
+      "own_capacity": 402416.4904109589,
+      "group_n_plants": 68,
+      "group_n_mines": 341,
+      "group_need_probe": 21892229.01950008,
+      "group_capacity_probe": 19081590.10958904,
+      "genuine_regional_contention": "True"
+    },
+    {
+      "plant_id": "PP016",
+      "nearest_km": 548.5,
+      "own_demand": 25000.0,
+      "own_capacity": 348827.4493150685,
+      "group_n_plants": 60,
+      "group_n_mines": 287,
+      "group_need_probe": 20294748.852296367,
+      "group_capacity_probe": 18018028.465753425,
+      "genuine_regional_contention": "True"
+    }
+  ],
+  "total_transport_cost_inr": 61750815845.653946,
+  "total_transport_cost_inr_crore": 6175.08,
+  "total_shortfall_penalty_inr": 12766395945003.367,
+  "shortfall_penalty_inr_per_tonne": 32494.5,
+  "naive_baseline_58day_total_inr": 30092043000.0,
+  "naive_baseline_58day_total_inr_crore": 3009.2,
+  "tariff_inr_per_tonne_km": 1.5
+}

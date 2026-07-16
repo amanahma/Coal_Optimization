@@ -1,0 +1,18 @@
+# Root requirements - this is the file Streamlit Community Cloud installs
+# for streamlit_app.py. Trimmed to app + pipeline dependencies only.
+# Notebook-only tooling (jupyter/nbconvert/etc.) lives in
+# requirements-notebooks.txt instead, so Streamlit Cloud doesn't install it
+# for no reason (slower deploy, wasted memory on a ~1GB free-tier instance).
+
+# App (streamlit_app.py, pages/*.py) - does NOT import pulp; the app never solves anything
+streamlit==1.50.0
+plotly==6.6.0
+pydeck==0.9.2
+
+# Pipeline (src/*.py) - needed to run src/run_all.py locally, not by the app itself
+pandas==2.3.3
+pulp==3.3.2
+networkx==3.6.1
+requests==2.32.3
+openpyxl==3.1.5
+xlrd==2.0.2

@@ -1,0 +1,41 @@
+# NOTE: data/ (raw, external, processed - csv, xlsx, json) is intentionally
+# NOT ignored. The Streamlit app reads data/processed/*.csv|json directly at
+# runtime, and two processed files (plant_name_mapping_REVIEW.csv,
+# plant_mine_distances_filtered.csv) cannot be regenerated from anything
+# else in this repo. See README.md "What's excluded and why".
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+
+# Streamlit local secrets (none exist yet - standard hygiene)
+.streamlit/secrets.toml
+
+# Solver scratch files - PuLP/CBC write these into the working directory
+# during Phase 3-5 solves; they are not outputs anyone reads, just temp
+# files the solver leaves behind.
+*.lp
+*.mps
+*.sol
+
+# Claude Code project-local state (not part of the project itself)
+.claude/

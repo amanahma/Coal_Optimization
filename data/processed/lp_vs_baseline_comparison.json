@@ -1,0 +1,16 @@
+{
+  "lp_total_cost_inr_per_day": 930418763.4162717,
+  "lp_total_cost_inr_crore_per_day": 93.04,
+  "lp_cost_per_tonne_inr": 649.89,
+  "baseline_avg_daily_cost_inr": 518828327.5862069,
+  "baseline_avg_daily_cost_inr_crore": 51.88,
+  "baseline_cost_per_tonne_inr": 362.4,
+  "pct_change_lp_vs_baseline": 79.3,
+  "tariff_inr_per_tonne_km": 1.5,
+  "n_lp_demand_nodes": 103,
+  "n_matched_cea_plants": 107,
+  "total_demand_tonnes_per_day": 1431656.2068965517,
+  "median_naive_distance_km": 218.1,
+  "median_lp_distance_km": 334.042639727473,
+  "note": "LP cost EXCEEDS the naive baseline because the baseline ignores mine capacity limits (assumes unlimited supply at the nearest mine); the LP is the realistic, capacity-respecting cost, not a cheaper alternative to an achievable baseline."
+}

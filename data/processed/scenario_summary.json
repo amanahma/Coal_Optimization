@@ -1,0 +1,455 @@
+{
+  "matched_threshold": 0.25,
+  "matched_threshold_sensitivity": 0.75,
+  "base_case_verification": {
+    "phase4_shortfall_days": 266,
+    "framework_shortfall_days": 266,
+    "phase4_cost_inr": 61750815845.653946,
+    "framework_cost_inr": 61750815845.653946
+  },
+  "scenarios": {
+    "base": {
+      "status": "Optimal",
+      "solve_time_sec": 25.17400860786438,
+      "total_shortfall_days_raw": 266,
+      "total_shortfall_days_sensitivity_adjusted": 354.7,
+      "total_cost_inr": 61750815845.653946,
+      "delta_shortfall_days_vs_base": 0,
+      "delta_cost_inr_vs_base": 0.0
+    },
+    "B1_outage_M0313": {
+      "status": "Optimal",
+      "solve_time_sec": 25.258420705795288,
+      "total_shortfall_days_raw": 286,
+      "total_shortfall_days_sensitivity_adjusted": 381.3,
+      "total_cost_inr": 61956784185.640656,
+      "delta_shortfall_days_vs_base": 20,
+      "delta_cost_inr_vs_base": 205968339.9867096
+    },
+    "B1_outage_M0312": {
+      "status": "Optimal",
+      "solve_time_sec": 24.71326780319214,
+      "total_shortfall_days_raw": 272,
+      "total_shortfall_days_sensitivity_adjusted": 362.7,
+      "total_cost_inr": 62044050476.60141,
+      "delta_shortfall_days_vs_base": 6,
+      "delta_cost_inr_vs_base": 293234630.947464
+    },
+    "B1_outage_M0248": {
+      "status": "Optimal",
+      "solve_time_sec": 23.917117595672607,
+      "total_shortfall_days_raw": 277,
+      "total_shortfall_days_sensitivity_adjusted": 369.3,
+      "total_cost_inr": 62724333046.07212,
+      "delta_shortfall_days_vs_base": 11,
+      "delta_cost_inr_vs_base": 973517200.4181747
+    },
+    "B1_outage_M0246": {
+      "status": "Optimal",
+      "solve_time_sec": 24.34825110435486,
+      "total_shortfall_days_raw": 277,
+      "total_shortfall_days_sensitivity_adjusted": 369.3,
+      "total_cost_inr": 62707830612.14777,
+      "delta_shortfall_days_vs_base": 11,
+      "delta_cost_inr_vs_base": 957014766.4938278
+    },
+    "B1_outage_M0250": {
+      "status": "Optimal",
+      "solve_time_sec": 23.88595151901245,
+      "total_shortfall_days_raw": 273,
+      "total_shortfall_days_sensitivity_adjusted": 364.0,
+      "total_cost_inr": 62690181810.8341,
+      "delta_shortfall_days_vs_base": 7,
+      "delta_cost_inr_vs_base": 939365965.1801529
+    },
+    "B2_capacity_cut_10pct": {
+      "status": "Optimal",
+      "solve_time_sec": 24.163068532943726,
+      "total_shortfall_days_raw": 341,
+      "total_shortfall_days_sensitivity_adjusted": 454.7,
+      "total_cost_inr": 60236517787.35276,
+      "delta_shortfall_days_vs_base": 75,
+      "delta_cost_inr_vs_base": -1514298058.3011856
+    },
+    "B2_capacity_cut_20pct": {
+      "status": "Optimal",
+      "solve_time_sec": 25.09658908843994,
+      "total_shortfall_days_raw": 458,
+      "total_shortfall_days_sensitivity_adjusted": 610.7,
+      "total_cost_inr": 58804984536.9511,
+      "delta_shortfall_days_vs_base": 192,
+      "delta_cost_inr_vs_base": -2945831308.7028427
+    },
+    "B2_capacity_cut_30pct": {
+      "status": "Optimal",
+      "solve_time_sec": 35.64858937263489,
+      "total_shortfall_days_raw": 590,
+      "total_shortfall_days_sensitivity_adjusted": 786.7,
+      "total_cost_inr": 57385905890.60438,
+      "delta_shortfall_days_vs_base": 324,
+      "delta_cost_inr_vs_base": -4364909955.049568
+    },
+    "B2_capacity_cut_40pct": {
+      "status": "Optimal",
+      "solve_time_sec": 69.44119095802307,
+      "total_shortfall_days_raw": 1017,
+      "total_shortfall_days_sensitivity_adjusted": 1356.0,
+      "total_cost_inr": 48589670457.35601,
+      "delta_shortfall_days_vs_base": 751,
+      "delta_cost_inr_vs_base": -13161145388.297935
+    },
+    "B3_demand_surge_10pct": {
+      "status": "Optimal",
+      "solve_time_sec": 24.12721562385559,
+      "total_shortfall_days_raw": 317,
+      "total_shortfall_days_sensitivity_adjusted": 422.7,
+      "total_cost_inr": 66082814565.7323,
+      "delta_shortfall_days_vs_base": 51,
+      "delta_cost_inr_vs_base": 4331998720.078354
+    },
+    "B3_demand_surge_20pct": {
+      "status": "Optimal",
+      "solve_time_sec": 25.234665870666504,
+      "total_shortfall_days_raw": 421,
+      "total_shortfall_days_sensitivity_adjusted": 561.3,
+      "total_cost_inr": 70603809240.70818,
+      "delta_shortfall_days_vs_base": 155,
+      "delta_cost_inr_vs_base": 8852993395.05423
+    },
+    "B4_distance_cap_500km": {
+      "status": "Optimal",
+      "solve_time_sec": 10.073993921279907,
+      "total_shortfall_days_raw": 1219,
+      "total_shortfall_days_sensitivity_adjusted": 1625.3,
+      "total_cost_inr": 22384912818.326794,
+      "delta_shortfall_days_vs_base": 953,
+      "delta_cost_inr_vs_base": -39365903027.32715
+    },
+    "B4_distance_cap_800km": {
+      "status": "Optimal",
+      "solve_time_sec": 15.819568634033203,
+      "total_shortfall_days_raw": 848,
+      "total_shortfall_days_sensitivity_adjusted": 1130.7,
+      "total_cost_inr": 33697334257.93104,
+      "delta_shortfall_days_vs_base": 582,
+      "delta_cost_inr_vs_base": -28053481587.722904
+    }
+  },
+  "fragility_shock_induced_top15": [
+    {
+      "plant_name": "BHUSAWAL TPS",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 7,
+      "n_scenarios_total": 13,
+      "total_broken_in": 7
+    },
+    {
+      "plant_name": "NASIK TPS",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 6,
+      "n_scenarios_total": 13,
+      "total_broken_in": 6
+    },
+    {
+      "plant_name": "NORTH CHENNAI TPS STAGE 3",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 5,
+      "n_scenarios_total": 13,
+      "total_broken_in": 5
+    },
+    {
+      "plant_name": "NORTH CHENNAI TPS STAGE 1 + NORTH CHENNAI TPS STAGE 2",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 5,
+      "n_scenarios_total": 13,
+      "total_broken_in": 5
+    },
+    {
+      "plant_name": "SHREE SINGAJI TPP",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 4,
+      "n_scenarios_total": 13,
+      "total_broken_in": 4
+    },
+    {
+      "plant_name": "SURATGARH STPS + SURATGARH TPS",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 3,
+      "n_scenarios_total": 13,
+      "total_broken_in": 3
+    },
+    {
+      "plant_name": "GH TPS (LEH.MOH.)",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 3,
+      "n_scenarios_total": 13,
+      "total_broken_in": 3
+    },
+    {
+      "plant_name": "SOLAPUR STPS",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 3,
+      "n_scenarios_total": 13,
+      "total_broken_in": 3
+    },
+    {
+      "plant_name": "RAYALASEEMA TPS",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 3,
+      "n_scenarios_total": 13,
+      "total_broken_in": 3
+    },
+    {
+      "plant_name": "GOINDWAL SAHIB TPP",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 3,
+      "n_scenarios_total": 13,
+      "total_broken_in": 3
+    },
+    {
+      "plant_name": "MAHATMA GANDHI TPS",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 2,
+      "n_scenarios_total": 13,
+      "total_broken_in": 2
+    },
+    {
+      "plant_name": "RAJPURA TPP",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 2,
+      "n_scenarios_total": 13,
+      "total_broken_in": 2
+    },
+    {
+      "plant_name": "KOTA TPS",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 2,
+      "n_scenarios_total": 13,
+      "total_broken_in": 2
+    },
+    {
+      "plant_name": "HALDIA TPP",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 2,
+      "n_scenarios_total": 13,
+      "total_broken_in": 2
+    },
+    {
+      "plant_name": "KALISINDH TPS",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 2,
+      "n_scenarios_total": 13,
+      "total_broken_in": 2
+    }
+  ],
+  "fragility_phase4_worse_overlap": {
+    "overlap_count": 6,
+    "overlap_plants": [
+      "AMRAVATI TPS",
+      "BELLARY TPS",
+      "KUDGI STPP",
+      "NTPL TUTICORIN  TPP",
+      "PARAS TPS",
+      "TUTICORIN TPS"
+    ],
+    "note": "expected internal consistency (Phase 5 imports Phase 4's model) - not independent corroboration"
+  },
+  "fragility_by_state_top10_shock_induced": [
+    {
+      "state": "Maharashtra",
+      "sum": 16,
+      "mean": 1.3333333333333333,
+      "count": 12
+    },
+    {
+      "state": "Tamil Nadu",
+      "sum": 11,
+      "mean": 1.375,
+      "count": 8
+    },
+    {
+      "state": "Haryana",
+      "sum": 10,
+      "mean": 2.0,
+      "count": 5
+    },
+    {
+      "state": "Punjab",
+      "sum": 10,
+      "mean": 2.0,
+      "count": 5
+    },
+    {
+      "state": "Rajasthan",
+      "sum": 9,
+      "mean": 1.8,
+      "count": 5
+    },
+    {
+      "state": "West Bengal",
+      "sum": 5,
+      "mean": 0.38461538461538464,
+      "count": 13
+    },
+    {
+      "state": "Madhya Pradesh",
+      "sum": 5,
+      "mean": 0.5555555555555556,
+      "count": 9
+    },
+    {
+      "state": "Andhra Pradesh",
+      "sum": 4,
+      "mean": 0.8,
+      "count": 5
+    },
+    {
+      "state": "Uttar Pradesh",
+      "sum": 4,
+      "mean": 0.3333333333333333,
+      "count": 12
+    },
+    {
+      "state": "Gujarat",
+      "sum": 2,
+      "mean": 0.6666666666666666,
+      "count": 3
+    }
+  ],
+  "foresight_test": {
+    "target_mine_id": "M0313",
+    "target_mine_name": "DIPKA",
+    "anticipated_total_shortfall_days": 267,
+    "surprise_total_shortfall_days": 266,
+    "surprise_part1_days_no_outage": 121,
+    "surprise_part2_days_with_outage": 145,
+    "value_of_advance_warning_shortfall_days_PROXY": -1,
+    "anticipated_objective_inr": 12828170576866.342,
+    "surprise_objective_inr": 12828170777639.742,
+    "value_of_advance_warning_objective_inr": 200773.400390625,
+    "anticipated_shortfall_tonnes": 392878670.1147303,
+    "surprise_shortfall_tonnes": 392878669.84076333,
+    "value_of_advance_warning_shortfall_tonnes": -0.2739669680595398,
+    "anticipated_transport_cost_inr": 61774630822.98002,
+    "surprise_transport_cost_inr": 61774840499.07377,
+    "value_of_advance_warning_transport_cost_inr": 209676.09375,
+    "days30_58_comparison": {
+      "base_transport_cost_inr": 28238125272.561153,
+      "base_shortfall_tonnes": 162849555.77943,
+      "anticipated_transport_cost_inr": 27945365608.96678,
+      "anticipated_shortfall_tonnes": 162849555.68585008,
+      "surprise_transport_cost_inr": 28262149925.98098,
+      "surprise_shortfall_tonnes": 162849555.53746033,
+      "outage_cost_transport_inr": 24024653.419826508,
+      "outage_cost_shortfall_tonnes": -0.24196967482566833
+    },
+    "note": "corrected version (round 2) - both arms share the identical outage schedule (offline days 30-58 only); part 1 of SURPRISE is read from the full-horizon Phase 4 base case, not a truncated 29-day re-solve; value of warning is now reported in objective/tonnes/cost terms (guaranteed >=0 for the objective by construction), with shortfall-days kept only as a labeled threshold-count proxy that can move non-monotonically."
+  },
+  "fragility_total_broken_in_top15": [
+    {
+      "plant_name": "KUDGI STPP",
+      "base_case_broken": true,
+      "shock_induced_broken_in": 0,
+      "n_scenarios_total": 13,
+      "total_broken_in": 13
+    },
+    {
+      "plant_name": "BELLARY TPS",
+      "base_case_broken": true,
+      "shock_induced_broken_in": 0,
+      "n_scenarios_total": 13,
+      "total_broken_in": 13
+    },
+    {
+      "plant_name": "NTPL TUTICORIN  TPP",
+      "base_case_broken": true,
+      "shock_induced_broken_in": 0,
+      "n_scenarios_total": 13,
+      "total_broken_in": 13
+    },
+    {
+      "plant_name": "TUTICORIN (P) TPP",
+      "base_case_broken": true,
+      "shock_induced_broken_in": 0,
+      "n_scenarios_total": 13,
+      "total_broken_in": 13
+    },
+    {
+      "plant_name": "TUTICORIN TPS",
+      "base_case_broken": true,
+      "shock_induced_broken_in": 0,
+      "n_scenarios_total": 13,
+      "total_broken_in": 13
+    },
+    {
+      "plant_name": "AMRAVATI TPS",
+      "base_case_broken": true,
+      "shock_induced_broken_in": 0,
+      "n_scenarios_total": 13,
+      "total_broken_in": 8
+    },
+    {
+      "plant_name": "PARAS TPS",
+      "base_case_broken": true,
+      "shock_induced_broken_in": 0,
+      "n_scenarios_total": 13,
+      "total_broken_in": 8
+    },
+    {
+      "plant_name": "BHUSAWAL TPS",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 7,
+      "n_scenarios_total": 13,
+      "total_broken_in": 7
+    },
+    {
+      "plant_name": "NASIK TPS",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 6,
+      "n_scenarios_total": 13,
+      "total_broken_in": 6
+    },
+    {
+      "plant_name": "NORTH CHENNAI TPS STAGE 1 + NORTH CHENNAI TPS STAGE 2",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 5,
+      "n_scenarios_total": 13,
+      "total_broken_in": 5
+    },
+    {
+      "plant_name": "NORTH CHENNAI TPS STAGE 3",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 5,
+      "n_scenarios_total": 13,
+      "total_broken_in": 5
+    },
+    {
+      "plant_name": "SHREE SINGAJI TPP",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 4,
+      "n_scenarios_total": 13,
+      "total_broken_in": 4
+    },
+    {
+      "plant_name": "SURATGARH STPS + SURATGARH TPS",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 3,
+      "n_scenarios_total": 13,
+      "total_broken_in": 3
+    },
+    {
+      "plant_name": "GOINDWAL SAHIB TPP",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 3,
+      "n_scenarios_total": 13,
+      "total_broken_in": 3
+    },
+    {
+      "plant_name": "GH TPS (LEH.MOH.)",
+      "base_case_broken": false,
+      "shock_induced_broken_in": 3,
+      "n_scenarios_total": 13,
+      "total_broken_in": 3
+    }
+  ]
+}

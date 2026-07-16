@@ -1,0 +1,13 @@
+{
+  "baseline_total_transport_cost_inr": 30092043000.0,
+  "baseline_total_transport_cost_inr_crore": 3009.2,
+  "tariff_inr_per_tonne_km": 1.5,
+  "tariff_note": "PLACEHOLDER - not a sourced real rail freight tariff",
+  "distance_basis": "approx_rail_km (straight_line_km x 1.35 approximation)",
+  "baseline_stockout_rate_pct_matched_subset": 7.75,
+  "baseline_stockout_rate_pct_full_fleet": 9.8,
+  "matched_plants": 107,
+  "full_fleet_plants": 138,
+  "matched_plant_days": 6153,
+  "matched_subset_pct_of_total_rail_consumption": 79.9
+}
